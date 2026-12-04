@@ -108,8 +108,7 @@ const DetallesProducto = () => {
   const productPath = getProductPath({ ...producto, id });
   const productUrl = getProductPreviewUrl({ ...producto, id });
 
-  const facebookProductUrl =
-    `https://ecommerce-9558.onrender.com/products/share-facebook/${id}`;
+  const facebookProductUrl = productUrl;
 
   const mensajeWhatsApp =
     `🛍️ Miralo en Conlara.com.ar\n` +
@@ -296,6 +295,33 @@ const DetallesProducto = () => {
   />
 
   <meta
+    property="og:image:secure_url"
+    content={
+      producto.imgUrl ||
+      "https://conlara.com.ar/imagen2.jpg"
+    }
+  />
+
+  <meta
+    property="og:image:width"
+    content="1200"
+  />
+
+  <meta
+    property="og:image:height"
+    content="630"
+  />
+
+  <meta
+    property="og:image:alt"
+    content={
+      producto.name
+        ? `Imagen de ${producto.name}`
+        : "Producto publicado en Conlara.com.ar"
+    }
+  />
+
+  <meta
     property="og:url"
     content={`https://conlara.com.ar${productPath}`}
   />
@@ -450,6 +476,16 @@ const DetallesProducto = () => {
               )}
 
               <div className="detallesProducto__compartir">
+                <a
+                  href={facebookShareUrl}
+                  className="detallesProducto__boton detallesProducto__boton--facebook"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i className="fa-brands fa-facebook-f"></i>
+                  Compartir en Facebook
+                </a>
+
                 <a
                   href={whatsappUrl}
                   className="detallesProducto__boton detallesProducto__boton--whatsapp"

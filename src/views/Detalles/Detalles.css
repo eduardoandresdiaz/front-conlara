@@ -258,6 +258,15 @@
   background: #d7f2e1;
 }
 
+.detallesProducto__boton--facebook {
+  background: #edf3ff;
+  color: #185adb;
+}
+
+.detallesProducto__boton--facebook:hover {
+  background: #dbe7ff;
+}
+
 .detallesProducto__boton--secundario {
   border-color: #d7e6f0;
   background: #fff;
