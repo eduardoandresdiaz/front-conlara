@@ -582,6 +582,40 @@
   margin-right: 8px;
 }
 
+.compartirFacebookBoton,
+.compartirInstagramBoton {
+  width: 100%;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+.compartirFacebookBoton {
+  background: #1877f2;
+}
+
+.compartirFacebookBoton:hover {
+  background: #0c63d4;
+}
+
+.compartirInstagramBoton {
+  background: #c13584;
+}
+
+.compartirInstagramBoton:hover {
+  background: #a52c71;
+}
+
+.compartirFacebookBoton i,
+.compartirInstagramBoton i {
+  margin-right: 8px;
+}
+
 
 /* =========================================================
    FILTRO PROVEEDOR

@@ -339,6 +339,90 @@ const MisProductos = () => {
   };
   //////////////////////////////////////////////////////////////////////////////////////////////
 
+  const compartirFacebook = (producto) => {
+    const productUrl = getProductPreviewUrl(producto);
+    const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(productUrl)}`;
+    window.open(facebookUrl, "_blank", "noopener,noreferrer");
+  };
+
+  const compartirInstagram = async (producto) => {
+    const productUrl = getProductPreviewUrl(producto);
+    const shareText = `${producto.name}\n${productUrl}`;
+    const canShareFiles =
+      typeof navigator.share === "function" &&
+      typeof navigator.canShare === "function" &&
+      typeof File !== "undefined" &&
+      navigator.canShare({
+        files: [new File([], "producto.jpg", { type: "image/jpeg" })],
+      });
+
+    if (!canShareFiles) {
+      window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+    }
+
+    try {
+      const response = await fetch(producto.imgUrl);
+      if (!response.ok) {
+        throw new Error("No se pudo descargar la imagen del producto.");
+      }
+
+      const imageBlob = await response.blob();
+      const imageType = imageBlob.type || "image/jpeg";
+      const imageExtension = imageType.split("/")[1]?.split(";")[0] || "jpg";
+      const imageFile = new File(
+        [imageBlob],
+        `conlara-${producto.id}.${imageExtension}`,
+        { type: imageType },
+      );
+      const shareData = {
+        files: [imageFile],
+        title: producto.name,
+        text: shareText,
+      };
+
+      if (navigator.canShare?.(shareData)) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (shareError) {
+          if (shareError.name === "AbortError") {
+            return;
+          }
+          throw shareError;
+        }
+      }
+
+      const imageUrl = URL.createObjectURL(imageBlob);
+      const downloadLink = document.createElement("a");
+      downloadLink.href = imageUrl;
+      downloadLink.download = imageFile.name;
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      window.setTimeout(() => URL.revokeObjectURL(imageUrl), 1000);
+
+      let linkCopied = false;
+      try {
+        await navigator.clipboard.writeText(shareText);
+        linkCopied = true;
+      } catch (clipboardError) {
+        console.warn("No se pudo copiar el enlace del producto:", clipboardError);
+      }
+
+      window.alert(
+        linkCopied
+          ? "La foto se descargó y el nombre/enlace del producto se copió. Adjunta la foto al crear tu publicación en Instagram."
+          : `La foto se descargó. Adjuntala en Instagram y copia este enlace en el texto:\n${shareText}`,
+      );
+    } catch (shareError) {
+      if (shareError.name === "AbortError") {
+        return;
+      }
+      console.error("No se pudo preparar la publicación de Instagram:", shareError);
+      window.alert("No se pudo preparar la foto para Instagram. Inténtalo nuevamente.");
+    }
+  };
+
   return (
     <div className="listadoProductos">
       <h1 className="tituloSuperior">Mis Publicaciones</h1>
@@ -573,6 +657,22 @@ const MisProductos = () => {
                 onClick={() => compartirWhatsApp(producto)}>
                 <i className="fa-brands fa-whatsapp"></i>
                 Compartir en WhatsApp</button>
+              <button
+                type="button"
+                className="compartirFacebookBoton"
+                onClick={() => compartirFacebook(producto)}
+              >
+                <i className="fa-brands fa-facebook-f"></i>
+                Compartir en Facebook
+              </button>
+              <button
+                type="button"
+                className="compartirInstagramBoton"
+                onClick={() => compartirInstagram(producto)}
+              >
+                <i className="fa-brands fa-instagram"></i>
+                Compartir en Instagram
+              </button>
             </div>
           ))
         )}

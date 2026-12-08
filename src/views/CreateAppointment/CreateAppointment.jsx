@@ -184,6 +184,21 @@ const CreateAppointment = () => {
         const productId = response.data.split(": ")[1];
         console.log("ID del producto:", productId);
 
+        const publicarEnFacebook = async () => {
+          try {
+            await axios.post(
+              `https://ecommerce-9558.onrender.com/products/${productId}/publish-facebook`,
+              {},
+              { headers: { Authorization: `Bearer ${token}` } },
+            );
+          } catch (error) {
+            console.error(
+              "No se pudo publicar el producto en Facebook:",
+              error.response?.data || error.message,
+            );
+          }
+        };
+
         if (selectedFile) {
           const formDataImage = new FormData();
           formDataImage.append("file", selectedFile);
@@ -204,6 +219,7 @@ const CreateAppointment = () => {
           // return true;
           //////////////////////////////////////////////////////////////
           console.log("Respuesta del backend (imagen):", imageResponse.data);
+          await publicarEnFacebook();
 
           // ✅ NUEVO
           const crearOtro = window.confirm(

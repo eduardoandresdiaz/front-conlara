@@ -160,6 +160,57 @@ const SobreNosotros = () => {
                     </article>
                 </section>
 
+                <section className="sobreNosotros__desarrollo">
+                    <div className="sobreNosotros__desarrolloIcono">💻</div>
+
+                    <div className="sobreNosotros__desarrolloContenido">
+                        <h2>Desarrollo y contacto</h2>
+                        <p>
+                            Conlara.com.ar fue desarrollado por{" "}
+                            <strong>Eduardo Andrés Díaz</strong>.
+                        </p>
+
+                        <div className="sobreNosotros__contactos">
+                            <a
+                                className="sobreNosotros__contacto"
+                                href="https://wa.me/5492664241445"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <span>📱</span>
+                                <span>
+                                    <small>WhatsApp</small>
+                                    <strong>266 424-1445</strong>
+                                </span>
+                            </a>
+
+                            <a
+                                className="sobreNosotros__contacto"
+                                href="mailto:eduardoandresdiaz@gmail.com"
+                            >
+                                <span>✉️</span>
+                                <span>
+                                    <small>Correo electrónico</small>
+                                    <strong>eduardoandresdiaz@gmail.com</strong>
+                                </span>
+                            </a>
+
+                            <a
+                                className="sobreNosotros__contacto"
+                                href="https://wa.me/5492664021299"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <span>🤝</span>
+                                <span>
+                                    <small>Soporte comercial · Emilcen Lilian Urbani</small>
+                                    <strong>266 402-1299 · WhatsApp</strong>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
                 <article className="sobreNosotros__seccion">
                     <div className="sobreNosotros__icono">🏘️</div>
 
