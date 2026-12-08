@@ -17,6 +17,7 @@ const ListadoProductos = () => {
   const [productos, setProductos] = useState([]);
   const [error, setError] = useState('');
   const [busqueda, setBusqueda] = useState('');
+  const [categoriaOferta, setCategoriaOferta] = useState('');
   const [page, setPage] = useState(1); // página actual
   const [hasMore, setHasMore] = useState(true); // controlar si hay más productos
   const [loading, setLoading] = useState(false);
@@ -25,12 +26,25 @@ const ListadoProductos = () => {
 
   const esPaginaProductos = location.pathname === "/productos";
 
-  const fetchProductos = async (pageNumber = 1, append = false) => {
+  const fetchProductos = async (
+    pageNumber = 1,
+    append = false,
+    category = categoriaOferta
+  ) => {
     try {
       setLoading(true);
 
+      const params = new URLSearchParams({
+        page: String(pageNumber),
+        limit: String(PRODUCTOS_POR_PAGINA),
+        prioritizeOffers: 'true',
+      });
+      if (category) {
+        params.set('category', category);
+      }
+
       const response = await fetch(
-        `https://ecommerce-9558.onrender.com/products?page=${pageNumber}&limit=${PRODUCTOS_POR_PAGINA}`
+        `https://ecommerce-9558.onrender.com/products?${params.toString()}`
       );
 
       if (!response.ok) {
@@ -58,7 +72,7 @@ const ListadoProductos = () => {
 
   const fetchBusqueda = async (pageNumber = 1, append = false) => {
     if (busqueda.trim() === "") {
-      return fetchProductos(pageNumber, append);
+      return fetchProductos(pageNumber, append, categoriaOferta);
     }
 
     try {
@@ -107,7 +121,7 @@ const ListadoProductos = () => {
           const nextPage = page + 1;
           setPage(nextPage);
           busqueda.trim() === ''
-            ? fetchProductos(nextPage, true)
+            ? fetchProductos(nextPage, true, categoriaOferta)
             : fetchBusqueda(nextPage, true);
         }
       }
@@ -115,7 +129,7 @@ const ListadoProductos = () => {
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [hasMore, loading, busqueda, page]);
+  }, [hasMore, loading, busqueda, page, categoriaOferta]);
 
   const handleClick = (producto) => {
     navigate(getProductPath(producto));
@@ -124,7 +138,18 @@ const ListadoProductos = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     setPage(1);
+    if (busqueda.trim()) {
+      setCategoriaOferta('');
+    }
     fetchBusqueda(1, false);
+  };
+
+  const handleOfferFilter = (category) => {
+    const nextCategory = categoriaOferta === category ? '' : category;
+    setCategoriaOferta(nextCategory);
+    setBusqueda('');
+    setPage(1);
+    fetchProductos(1, false, nextCategory);
   };
 
   const formatPrice = (price, expiresAt, mostrarprecio) => {
@@ -263,6 +288,25 @@ const ListadoProductos = () => {
         />
         <button type="submit">🔍</button>
       </form>
+
+      <div className="listadoProductos__filtrosOfertas">
+        <button
+          type="button"
+          className="telefonos_utiles listadoProductos__filtroOferta"
+          aria-pressed={categoriaOferta === 'Oferta del Día'}
+          onClick={() => handleOfferFilter('Oferta del Día')}
+        >
+          Mostrar ofertas del día
+        </button>
+        <button
+          type="button"
+          className="telefonos_utiles listadoProductos__filtroOferta"
+          aria-pressed={categoriaOferta === 'Oferta de esta Semana'}
+          onClick={() => handleOfferFilter('Oferta de esta Semana')}
+        >
+          Mostrar ofertas de la semana
+        </button>
+      </div>
 
       {error && <p className="listadoProductos__error">{error}</p>}
 

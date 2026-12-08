@@ -47,6 +47,9 @@ const CreateAppointment = () => {
     { id: 19, name: "Repuestos y accesorios para Motos" },
     { id: 20, name: "Repuestos y accesorios para Bicicletas" },
     { id: 21, name: "Agropartes" },
+    { id: 22, name: "Oferta Navidad y Reyes Magos" },
+    { id: 23, name: "Oferta del Día" },
+    { id: 24, name: "Oferta de esta Semana" },
   ];
 
 

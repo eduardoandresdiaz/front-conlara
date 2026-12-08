@@ -657,3 +657,39 @@
     font-size: 0.62rem;
   }
 }
+
+.listadoProductos__filtrosOfertas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: min(100%, 900px);
+  margin: 0 auto 18px;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.listadoProductos__filtroOferta {
+  margin: 0;
+}
+
+.listadoProductos__filtroOferta:focus-visible {
+  outline: 3px solid #ffd35a;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .listadoProductos__filtrosOfertas {
+    flex-direction: column;
+    width: 100%;
+    max-width: 520px;
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  .listadoProductos__filtroOferta {
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+  }
+}
