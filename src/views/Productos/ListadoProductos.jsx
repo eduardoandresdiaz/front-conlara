@@ -306,6 +306,14 @@ const ListadoProductos = () => {
         >
           Mostrar ofertas de la semana
         </button>
+        <button
+          type="button"
+          className="telefonos_utiles listadoProductos__filtroOferta listadoProductos__filtroOferta--festivo"
+          aria-pressed={categoriaOferta === 'Oferta Navidad y Reyes Magos'}
+          onClick={() => handleOfferFilter('Oferta Navidad y Reyes Magos')}
+        >
+          🎄 Ofertas de Navidad y Año Nuevo 🎁
+        </button>
       </div>
 
       {error && <p className="listadoProductos__error">{error}</p>}

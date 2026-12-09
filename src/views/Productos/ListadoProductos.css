@@ -673,6 +673,15 @@
   margin: 0;
 }
 
+.listadoProductos__filtroOferta--festivo {
+  background: linear-gradient(0deg, #8b0000, #16823b);
+}
+
+.listadoProductos__filtroOferta--festivo:hover,
+.listadoProductos__filtroOferta--festivo[aria-pressed='true'] {
+  background: linear-gradient(0deg, #650000, #0d642b);
+}
+
 .listadoProductos__filtroOferta:focus-visible {
   outline: 3px solid #ffd35a;
   outline-offset: 2px;
