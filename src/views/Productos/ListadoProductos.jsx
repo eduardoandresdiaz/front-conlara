@@ -312,7 +312,7 @@ const ListadoProductos = () => {
           aria-pressed={categoriaOferta === 'Oferta Navidad y Reyes Magos'}
           onClick={() => handleOfferFilter('Oferta Navidad y Reyes Magos')}
         >
-          🎄 Ofertas de Navidad y Año Nuevo 🎁
+          🎄 Ofertas de Navidad y Reyes Magos 🎁
         </button>
       </div>
 
