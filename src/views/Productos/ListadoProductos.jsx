@@ -13,6 +13,21 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 const PRODUCTOS_POR_PAGINA = 20;
 
+const getOfferCategoryRank = (producto) => {
+  const categoryName = producto.category?.name?.trim().toLowerCase();
+
+  if (categoryName === 'oferta del día') return 0;
+  if (categoryName === 'oferta de esta semana') return 1;
+  if (categoryName === 'oferta navidad y reyes magos') return 2;
+  return 3;
+};
+
+const sortProductsByOfferCategory = (productos) =>
+  [...productos].sort(
+    (firstProduct, secondProduct) =>
+      getOfferCategoryRank(firstProduct) - getOfferCategoryRank(secondProduct)
+  );
+
 const ListadoProductos = () => {
   const [productos, setProductos] = useState([]);
   const [error, setError] = useState('');
@@ -54,7 +69,9 @@ const ListadoProductos = () => {
       const data = await response.json();
 
       setProductos((prev) =>
-        append ? [...prev, ...data] : data
+        sortProductsByOfferCategory(
+          append ? [...prev, ...data] : data
+        )
       );
 
       setError("");
@@ -91,7 +108,9 @@ const ListadoProductos = () => {
       const data = await response.json();
 
       setProductos((prev) =>
-        append ? [...prev, ...data] : data
+        sortProductsByOfferCategory(
+          append ? [...prev, ...data] : data
+        )
       );
 
       setError("");
