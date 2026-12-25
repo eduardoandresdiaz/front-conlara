@@ -10,7 +10,7 @@ const Home = () => {
   const navigate = useNavigate();
 
   const handlePublishClick = () => {
-    navigate(user?.email ? "/createAppointments" : "/login");
+    navigate(user?.email ? "/NuevoProducto" : "/login");
   };
 
   return (

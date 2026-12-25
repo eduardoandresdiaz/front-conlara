@@ -230,7 +230,7 @@ const CreateAppointment = () => {
           );
 
           if (!crearOtro) {
-            navigate("/MenuAppointment");
+            navigate("/MenuPublicar");
           }
 
           return true;
@@ -246,7 +246,7 @@ const CreateAppointment = () => {
           );
 
           if (!crearOtro) {
-            navigate("/MenuAppointment");
+            navigate("/MenuPublicar");
           }
 
           return true;

@@ -117,7 +117,7 @@ const NavBar = () => {
 
             <button
               type="button"
-              onClick={() => handleNavigate("/MenuAppointment")}
+              onClick={() => handleNavigate("/MenuPublicar")}
               className={style.menuAppointmentButton}
             >
               Menú de publicaciones

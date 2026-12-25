@@ -79,7 +79,7 @@ const MenuAppointment = () => {
           {/* Botón deshabilitado si se alcanza el límite */}
           <button
             className={`menu-appointment__button ${productCount >= maxProducts ? "disabled" : ""}`}
-            onClick={() => navigate("/createAppointments")}
+            onClick={() => navigate("/NuevoProducto")}
             disabled={productCount >= maxProducts}
           >
             Publicar tu Producto

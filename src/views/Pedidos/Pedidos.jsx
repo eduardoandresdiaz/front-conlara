@@ -33,7 +33,7 @@ const Pedidos = () => {
           <button
             type="button"
             className="pedidos__button pedidos__button--volver"
-            onClick={() => navigate("/MenuAppointment")}
+            onClick={() => navigate("/MenuPublicar")}
           >
             Volver al menú
           </button>

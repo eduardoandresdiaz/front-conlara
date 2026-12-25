@@ -50,7 +50,9 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/MisProductos" element={<MisProductos />} />
+          <Route path="/NuevoProducto" element={<CreateAppointment />} />
           <Route path="/createAppointments" element={<CreateAppointment />} />
+          <Route path="/MenuPublicar" element={<MenuAppointment />} />
           <Route path="/MenuAppointment" element={<MenuAppointment />} />
           <Route path="/ViewAppointment" element={<ViewAppointment />} />
           <Route path="/CancelAppointment" element={<CancelAppointment />} />

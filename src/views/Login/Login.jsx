@@ -58,7 +58,7 @@ const Login = () => {
         localStorage.setItem("user", JSON.stringify(loggedInUser));
         setUser(loggedInUser);
         setFeedbackMessage(message); // Mensaje de bienvenida
-        navigate('/MenuAppointment'); // Redirige al usuario
+        navigate('/MenuPublicar'); // Redirige al usuario
       } catch (error) {
         console.error("Error en handleSubmit:", error);
         setFeedbackMessage(
