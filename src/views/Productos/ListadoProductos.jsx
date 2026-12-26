@@ -13,6 +13,39 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 const PRODUCTOS_POR_PAGINA = 20;
 
+const BANNERS_CARRUSEL = [
+  {
+    image: "https://res.cloudinary.com/dvp0fdhyc/image/upload/v1798219474/Eleven_3D_1536x600_gjak56.png",
+    alt: "Producto 3",
+    href: "/Eleven_3D",
+  },
+  {
+    image: "https://res.cloudinary.com/dvp0fdhyc/image/upload/v1794632638/cyc_x51std.png",
+    alt: "Producto 3",
+    href: "Cyc_",
+  },
+  {
+    image: "https://res.cloudinary.com/dvp0fdhyc/image/upload/v1798294468/Casa_D%C3%ADaz_1536x600_twgrs2.png",
+    alt: "Producto 1",
+    href: "/Casa_Diaz_Naschel",
+  },
+  {
+    image: "https://res.cloudinary.com/dvp0fdhyc/image/upload/v1785880915/img1_npzt1t.png",
+    alt: "Producto 1",
+    href: "",
+  },
+  {
+    image: "https://res.cloudinary.com/dvp0fdhyc/image/upload/v1785888560/Sin_nombre_jnq2v0.png",
+    alt: "Producto 2",
+    href: "",
+  },
+  {
+    image: "https://res.cloudinary.com/dvp0fdhyc/image/upload/v1792253750/ARTICA_tlfidl.jpg",
+    alt: "Producto 3",
+    href: "",
+  },
+];
+
 const getOfferCategoryRank = (producto) => {
   const categoryName = producto.category?.name?.trim().toLowerCase();
 
@@ -283,22 +316,17 @@ const ListadoProductos = () => {
           }}
           modules={[Navigation, Pagination, Autoplay]} // 👈 incluir Autoplay
         >
-          <SwiperSlide>
-            <img src="https://res.cloudinary.com/dvp0fdhyc/image/upload/v1785880915/img1_npzt1t.png" alt="Producto 1" />
-          </SwiperSlide>
-          <SwiperSlide>
-            <img src="https://res.cloudinary.com/dvp0fdhyc/image/upload/v1785888560/Sin_nombre_jnq2v0.png" alt="Producto 2" />
-          </SwiperSlide>
-
-          <SwiperSlide>
-            <img src="https://res.cloudinary.com/dvp0fdhyc/image/upload/v1792253750/ARTICA_tlfidl.jpg" alt="Producto 3" />
-          </SwiperSlide>
-          <SwiperSlide>
-            <img src="https://res.cloudinary.com/dvp0fdhyc/image/upload/v1794632638/cyc_x51std.png" alt="Producto 3" />
-          </SwiperSlide>
-          <SwiperSlide>
-            <img src="https://res.cloudinary.com/dvp0fdhyc/image/upload/v1798219474/Eleven_3D_1536x600_gjak56.png" alt="Producto 3" />
-          </SwiperSlide>
+          {BANNERS_CARRUSEL.map(({ image, alt, href }) => (
+            <SwiperSlide key={image}>
+              {href ? (
+                <a className="listadoProductos__bannerLink" href={href}>
+                  <img src={image} alt={alt} />
+                </a>
+              ) : (
+                <img src={image} alt={alt} />
+              )}
+            </SwiperSlide>
+          ))}
         </Swiper>
 
 
