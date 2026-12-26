@@ -296,6 +296,9 @@ const ListadoProductos = () => {
           <SwiperSlide>
             <img src="https://res.cloudinary.com/dvp0fdhyc/image/upload/v1794632638/cyc_x51std.png" alt="Producto 3" />
           </SwiperSlide>
+          <SwiperSlide>
+            <img src="https://res.cloudinary.com/dvp0fdhyc/image/upload/v1798219474/Eleven_3D_1536x600_gjak56.png" alt="Producto 3" />
+          </SwiperSlide>
         </Swiper>
 
 
