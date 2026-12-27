@@ -107,6 +107,108 @@
   object-fit: cover;
 }
 
+.perfilPublico__radarClima {
+  width: min(100%, 1100px);
+  box-sizing: border-box;
+  margin: 24px auto;
+  padding: 20px;
+  border-radius: 12px;
+  background: transparent;
+}
+
+.perfilPublico__radarClima h2 {
+  margin: 0 0 15px;
+  text-align: center;
+}
+
+.perfilPublico__radarToggle {
+  display: block;
+  width: min(100%, 420px);
+  min-height: 54px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #007bff;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: bold;
+  text-align: center;
+}
+
+.perfilPublico__radarToggle:hover {
+  background: #0056b3;
+}
+
+.perfilPublico__radarClima iframe {
+  display: block;
+  width: 100%;
+  height: 600px;
+  border: 0;
+  border-radius: 10px;
+}
+
+.perfilPublico__precios {
+  width: min(100%, 1100px);
+  margin: 0 auto 24px;
+}
+
+.perfilPublico__preciosPanel {
+  margin-top: 18px;
+  padding: 20px;
+  border: 1px solid #d8e6c8;
+  border-radius: 12px;
+  background: #f4f9ed;
+}
+
+.perfilPublico__preciosPanel h2 {
+  margin: 0 0 18px;
+  text-align: center;
+}
+
+.perfilPublico__preciosGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.perfilPublico__precioCard {
+  min-width: 0;
+  padding: 14px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.perfilPublico__precioCard h3 {
+  margin: 0 0 10px;
+}
+
+.perfilPublico__precioCard p {
+  margin: 6px 0;
+  color: #2e7d32;
+  font-weight: 700;
+}
+
+.perfilPublico__dolarCard {
+  max-width: 360px;
+  margin: 14px auto 0;
+}
+
+.perfilPublico__fuentePrecios {
+  color: #555 !important;
+  font-size: 0.9rem;
+  font-weight: 500 !important;
+}
+
+.perfilPublico__fuentePrecios a {
+  color: #07518a;
+}
+
 .perfilPublico__buscador {
   position: sticky;
   top: 48px;
@@ -264,6 +366,19 @@
 
   .perfilPublico__imagen img {
     max-width: min(220px, 75vw);
+  }
+
+  .perfilPublico__radarClima {
+    margin: 16px auto;
+    padding: 12px;
+  }
+
+  .perfilPublico__radarClima iframe {
+    height: 420px;
+  }
+
+  .perfilPublico__preciosPanel {
+    padding: 12px;
   }
 
   .perfilPublico__buscador {

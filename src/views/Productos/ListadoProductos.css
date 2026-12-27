@@ -94,6 +94,12 @@
   padding: 2px;
 }
 
+.listadoProductos__volverVendedor {
+  display: flex;
+  justify-content: center;
+  margin: 24px auto 8px;
+}
+
 
 /* =========================================================
    🖼️ IMAGEN DENTRO DE LA CARD

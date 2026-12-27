@@ -3,12 +3,43 @@ import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { Helmet } from 'react-helmet';
 import { getProductPath } from '../../helpers/productUrls';
+import { cargarPreciosGranos } from '../../helpers/grainQuotes.js';
 
 import './PerfilPublico.css';
 
 const API_BASE = 'https://ecommerce-9558.onrender.com';
 const FALLBACK_USER_IMG = '/imagen2.jpg';
 const FALLBACK_PRODUCT_IMG = '/imagen2.jpg';
+const RADAR_COORDINATES = {
+  naschel: [-32.956, -65.441],
+  'la toma': [-33.053, -65.624],
+  tilisarao: [-32.73, -65.29],
+  concaran: [-32.56081, -65.24452],
+  renca: [-32.77165, -65.3642],
+  'santa rosa del conlara': [-32.3428, -65.20506],
+  merlo: [-32.34288, -65.01396],
+  carpinteria: [-32.41011, -65.01002],
+  'los molles': [-32.43854, -65.00976],
+  cortaderas: [-32.5052, -64.99222],
+  'villa elena': [-32.65, -64.91],
+  'villa larca': [-32.61748, -64.98145],
+  papagayos: [-32.67536, -64.98792],
+  'villa del carmen': [-32.93998, -65.03896],
+  'la punilla': [-33.14339, -65.08526],
+  'paso grande': [-32.87737, -65.63505],
+};
+
+const normalizeCity = (city = '') =>
+  city
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toLowerCase();
+
+const formatMarketNumber = (value) =>
+  typeof value === 'number' && Number.isFinite(value)
+    ? new Intl.NumberFormat('es-AR', { maximumFractionDigits: 2 }).format(value)
+    : 'No disponible';
 
 // Componente de tarjeta reutilizable (autocontenido para pegar directo)
 function ProductCard({ producto, onClick, showOverlays = true }) {
@@ -63,6 +94,12 @@ const PerfilPublico = () => {
   const [usuario, setUsuario] = useState(null);
   const [productos, setProductos] = useState([]);
   const [busqueda, setBusqueda] = useState('');
+  const [mostrarRadar, setMostrarRadar] = useState(false);
+  const [mostrarPrecios, setMostrarPrecios] = useState(false);
+  const [preciosGranos, setPreciosGranos] = useState(null);
+  const [cotizacionDolar, setCotizacionDolar] = useState(null);
+  const [cargandoPrecios, setCargandoPrecios] = useState(false);
+  const [errorPrecios, setErrorPrecios] = useState('');
   const [error, setError] = useState('');
   const [loadingUsuario, setLoadingUsuario] = useState(false);
   const [loadingProductos, setLoadingProductos] = useState(false);
@@ -153,6 +190,56 @@ const PerfilPublico = () => {
     typeof window !== 'undefined'
       ? window.location.href
       : `https://conlara.com.ar/usuarios/${encodeURIComponent(nickname)}`;
+  const radarCoordinates = RADAR_COORDINATES[normalizeCity(usuario?.city)];
+  const radarUrl = radarCoordinates
+    ? `https://embed.windy.com/embed2.html?lat=${radarCoordinates[0]}&lon=${radarCoordinates[1]}&zoom=10&level=surface&overlay=radar&product=radar`
+    : null;
+
+  const handleTogglePrecios = async () => {
+    if (mostrarPrecios) {
+      setMostrarPrecios(false);
+      return;
+    }
+
+    setMostrarPrecios(true);
+    if (cargandoPrecios || (preciosGranos && cotizacionDolar)) {
+      return;
+    }
+
+    setCargandoPrecios(true);
+    setErrorPrecios('');
+
+    const [granosResult, dolarResult] = await Promise.allSettled([
+      cargarPreciosGranos(),
+      fetch('https://dolarapi.com/v1/dolares/oficial').then((response) => {
+        if (!response.ok) {
+          throw new Error(`Error HTTP ${response.status}`);
+        }
+        return response.json();
+      }),
+    ]);
+
+    const errores = [];
+    if (granosResult.status === 'fulfilled') {
+      setPreciosGranos(granosResult.value);
+    } else {
+      console.error('Error obteniendo precios de granos:', granosResult.reason);
+      errores.push('las cotizaciones de granos');
+    }
+
+    if (dolarResult.status === 'fulfilled') {
+      setCotizacionDolar(dolarResult.value);
+    } else {
+      console.error('Error obteniendo cotización del dólar:', dolarResult.reason);
+      errores.push('el dólar oficial');
+    }
+
+    if (errores.length > 0) {
+      setErrorPrecios(`No se pudieron cargar ${errores.join(' ni ')}.`);
+    }
+
+    setCargandoPrecios(false);
+  };
 
   if (error) {
     return (
@@ -267,6 +354,102 @@ const formatPhone = (phone = '') => {
   
  
 </div>
+
+        <section className="perfilPublico__radarClima">
+          {radarUrl ? (
+            <>
+              <button
+                type="button"
+                className="perfilPublico__radarToggle"
+                aria-expanded={mostrarRadar}
+                aria-controls="radarClimaVendedor"
+                onClick={() => setMostrarRadar((mostrar) => !mostrar)}
+              >
+                {mostrarRadar ? 'Ocultar Radar de tormentas' : 'Ver Radar De tormentas'}
+              </button>
+              {mostrarRadar && (
+                <div id="radarClimaVendedor">
+                  <h2>🌦️ Radar meteorológico{usuario.city ? ` - ${usuario.city}` : ''}</h2>
+                  <iframe
+                    title={`Radar meteorológico de ${usuario.city}`}
+                    src={radarUrl}
+                    loading="lazy"
+                    allowFullScreen
+                  />
+                </div>
+              )}
+            </>
+          ) : (
+            <p>No hay una ubicación de radar configurada para esta localidad.</p>
+          )}
+        </section>
+
+        <section className="perfilPublico__precios">
+          <button
+            type="button"
+            className="perfilPublico__radarToggle"
+            aria-expanded={mostrarPrecios}
+            aria-controls="preciosGranosDolarVendedor"
+            onClick={handleTogglePrecios}
+          >
+            {mostrarPrecios
+              ? 'Ocultar Precios de Granos y el Dolar'
+              : 'Ver Precios de Granos y el Dolar'}
+          </button>
+
+          {mostrarPrecios && (
+            <div id="preciosGranosDolarVendedor" className="perfilPublico__preciosPanel">
+              <h2>🌾 Cotizaciones de granos y dólar</h2>
+              {cargandoPrecios && <p>Cargando cotizaciones...</p>}
+              {errorPrecios && <p role="alert">{errorPrecios}</p>}
+
+              {preciosGranos && (
+                <>
+                  <div className="perfilPublico__preciosGrid">
+                    {[
+                      { clave: 'maiz', nombre: 'Maíz', icono: '🌽' },
+                      { clave: 'soja', nombre: 'Soja', icono: '🫘' },
+                      { clave: 'girasol', nombre: 'Girasol', icono: '🌻' },
+                      { clave: 'trigo', nombre: 'Trigo', icono: '🌾' },
+                      { clave: 'sorgo', nombre: 'Sorgo', icono: '🟤' },
+                    ].map(({ clave, nombre, icono }) => {
+                      const grano = preciosGranos.granos?.[clave];
+                      return (
+                        <article className="perfilPublico__precioCard" key={clave}>
+                          <h3>{icono} {nombre}</h3>
+                          <p>ARS/t: {formatMarketNumber(grano?.ars_tn)}</p>
+                          <p>USD/t: {formatMarketNumber(grano?.usd_tn)}</p>
+                        </article>
+                      );
+                    })}
+                  </div>
+                  {preciosGranos.fecha && (
+                    <p className="perfilPublico__fuentePrecios">
+                      Rueda del {new Date(`${preciosGranos.fecha}T12:00:00`).toLocaleDateString('es-AR')}.{' '}
+                      Fuente: <a href="https://granos.ar" target="_blank" rel="noopener noreferrer">granos.ar</a>
+                    </p>
+                  )}
+                </>
+              )}
+
+              {cotizacionDolar && (
+                <article className="perfilPublico__precioCard perfilPublico__dolarCard">
+                  <h3>💱 Dólar oficial</h3>
+                  <p>Compra: ${formatMarketNumber(cotizacionDolar.compra)}</p>
+                  <p>Venta: ${formatMarketNumber(cotizacionDolar.venta)}</p>
+                  {cotizacionDolar.fechaActualizacion && (
+                    <p className="perfilPublico__fuentePrecios">
+                      Actualizado: {new Date(cotizacionDolar.fechaActualizacion).toLocaleString('es-AR')}
+                    </p>
+                  )}
+                  <p className="perfilPublico__fuentePrecios">
+                    Fuente: <a href="https://dolarapi.com" target="_blank" rel="noopener noreferrer">DolarApi</a>
+                  </p>
+                </article>
+              )}
+            </div>
+          )}
+        </section>
 
         <div className="compartirFacebook">
           <a

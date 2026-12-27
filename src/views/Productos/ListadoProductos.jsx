@@ -61,6 +61,23 @@ const sortProductsByOfferCategory = (productos) =>
       getOfferCategoryRank(firstProduct) - getOfferCategoryRank(secondProduct)
   );
 
+const fetchProductsByCreator = async (creatorEmail) => {
+  const response = await fetch(
+    `https://ecommerce-9558.onrender.com/products/by-creator?creatorEmail=${encodeURIComponent(creatorEmail)}`
+  );
+
+  if (!response.ok) {
+    throw new Error("Error al obtener los productos del vendedor");
+  }
+
+  const data = await response.json();
+  if (!Array.isArray(data)) {
+    throw new Error("La respuesta de productos del vendedor no es válida");
+  }
+
+  return data;
+};
+
 const ListadoProductos = () => {
   const [productos, setProductos] = useState([]);
   const [error, setError] = useState('');
@@ -71,6 +88,7 @@ const ListadoProductos = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const creatorEmail = new URLSearchParams(location.search).get('creatorEmail');
 
   const esPaginaProductos = location.pathname === "/productos";
 
@@ -81,6 +99,18 @@ const ListadoProductos = () => {
   ) => {
     try {
       setLoading(true);
+
+      if (creatorEmail) {
+        const data = await fetchProductsByCreator(creatorEmail);
+        const sellerProducts = category
+          ? data.filter((producto) => producto.category?.name === category)
+          : data;
+
+        setProductos(sortProductsByOfferCategory(sellerProducts));
+        setError("");
+        setHasMore(false);
+        return;
+      }
 
       const params = new URLSearchParams({
         page: String(pageNumber),
@@ -127,6 +157,19 @@ const ListadoProductos = () => {
 
     try {
       setLoading(true);
+
+      if (creatorEmail) {
+        const data = await fetchProductsByCreator(creatorEmail);
+        const searchTerm = busqueda.trim().toLocaleLowerCase();
+        const sellerProducts = data.filter((producto) =>
+          producto.name?.toLocaleLowerCase().includes(searchTerm)
+        );
+
+        setProductos(sortProductsByOfferCategory(sellerProducts));
+        setError("");
+        setHasMore(false);
+        return;
+      }
 
       const response = await fetch(
         `https://ecommerce-9558.onrender.com/products/search?q=${encodeURIComponent(
@@ -427,6 +470,18 @@ const ListadoProductos = () => {
         <p className="listadoProductos__cargandoMas">
           Cargando más productos... 😉
         </p>
+      )}
+
+      {creatorEmail && (
+        <div className="listadoProductos__volverVendedor">
+          <button
+            type="button"
+            className="meInteresaBoton"
+            onClick={() => navigate(location.state?.returnTo || "/productos")}
+          >
+            Volver
+          </button>
+        </div>
       )}
     </div>
   </>

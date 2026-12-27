@@ -528,7 +528,23 @@ const DetallesProducto = () => {
 
       <div className="boton-regresar-contenedor">
 
+        {producto.creatorEmail && (
+          <button
+            type="button"
+            className="detallesProducto__boton"
+            onClick={() =>
+              navigate(
+                `/productos?creatorEmail=${encodeURIComponent(producto.creatorEmail)}`,
+                { state: { returnTo: location.pathname } }
+              )
+            }
+          >
+            Ver más productos del Vendedor
+          </button>
+        )}
+
         <button
+          type="button"
           className="detallesProducto__boton"
           onClick={handleRegresar}
         >
